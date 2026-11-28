@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta name="google-site-verification" content="pZxERCbc8ZoYHTIvToF333Xa0iftrR6b7UdpXRrGOf8" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>❄️ Холод-Сервис | Ремонт и обслуживание холодильного оборудования | Ишим</title>
+    <meta name="description" content="Профессиональный ремонт, обслуживание и установка холодильного оборудования и кондиционеров в Ишиме. Работа с юрлицами и физлицами по договору.">
+    <style>
+        /* Бело-голубая палитра */
+        :root {
+            --primary-blue: #0d47a1;
+            --accent-blue: #03a9f4;
+            --light-bg: #f5f9fc;
+            --white: #ffffff;
+            --text-dark: #263238;
+            --text-muted: #546e7a;
+            --shadow-soft: 0 10px 30px rgba(13, 71, 161, 0.08);
+            --shadow-hover: 0 15px 35px rgba(13, 71, 161, 0.15);
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--light-bg);
+            color: var(--text-dark);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Шапка */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(13, 71, 161, 0.06);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(3, 169, 244, 0.1);
+        }
+        .header-inner {
+            max-width: 1150px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--primary-blue);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            text-decoration: none;
+        }
+        .logo svg {
+            width: 28px;
+            height: 28px;
+            color: var(--accent-blue);
+            animation: spin 20s linear infinite;
+        }
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+        .logo span { color: var(--accent-blue); }
+        .phone {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--primary-blue);
+            text-decoration: none;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .phone:hover { color: var(--accent-blue); }
+
+        /* Главный экран */
+        .hero {
+            background: linear-gradient(135deg, #e3f2fd 0%, #ffffff 100%);
+            padding: 100px 20px 120px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 4px solid var(--accent-blue);
+        }
+        /* Фоновая снежинка */
+        .hero-bg-snowflake {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            color: rgba(3, 169, 244, 0.04);
+            pointer-events: none;
+            z-index: 0;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+        .hero h1 {
+            font-size: 46px;
+            color: var(--primary-blue);
+            margin-top: 0;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            font-weight: 800;
+        }
+        .hero p {
+            font-size: 19px;
+            color: var(--text-muted);
+            max-width: 800px;
+            margin: 0 auto 40px auto;
+        }
+        
+        /* Кнопка */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: linear-gradient(135deg, var(--accent-blue) 0%, #0288d1 100%);
+            color: var(--white);
+            padding: 18px 50px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(3, 169, 244, 0.4);
+            border: none;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(3, 169, 244, 0.6);
+        }
+
+        /* БАННЕР УСТАНОВКИ */
+        .installation-banner {
+            background: linear-gradient(135deg, #0d47a1 0%, #1565c0 100%);
+            color: var(--white);
+            max-width: 900px;
+            margin: -60px auto 0;
+            padding: 35px 40px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(13, 71, 161, 0.35);
+            position: relative;
+            z-index: 10;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .installation-banner h2 {
+            margin: 0 0 10px 0;
+            font-size: 28px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 800;
+        }
+        .installation-banner h2 span { color: var(--accent-blue); }
+        .installation-banner p { margin: 0; font-size: 17px; opacity: 0.9; font-weight: 300; }
+
+        /* Секции */
+        .container {
+            max-width: 1150px;
+            margin: 0 auto;
+            padding: 80px 20px;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            color: var(--primary-blue);
+            margin-bottom: 60px;
+            position: relative;
+            font-weight: 800;
+        }
+        .section-title::after {
+            content: '❄';
+            display: block;
+            color: var(--accent-blue);
+            font-size: 24px;
+            margin: 10px auto 0;
+        }
+        
+        /* Услуги */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+        .card {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid rgba(3, 169, 244, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--accent-blue), var(--primary-blue));
+        }
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--accent-blue);
+        }
+        .card h3 {
+            color: var(--primary-blue);
+            margin-top: 0;
+            font-size: 24px;
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+        .card ul { padding-left: 0; color: var(--text-muted); margin: 0; list-style: none; }
+        .card ul li { 
+            margin-bottom: 15px; 
+            position: relative; 
+            padding-left: 28px; 
+            font-size: 16px;
+        }
+        .card ul li::before {
+            content: '✓'; 
+            color: var(--white); 
+            background: var(--accent-blue);
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            position: absolute; 
+            left: 0; 
+            top: 4px;
+            font-weight: bold;
+        }
+        .highlight-li { font-weight: 800; color: var(--primary-blue); }
+
+        /* БЛОК: ПОЧЕМУ НАМ ДОВЕРЯЮТ */
+        .trust-section {
+            background-color: var(--white);
+            padding: 80px 20px;
+            border-top: 1px solid rgba(3, 169, 244, 0.1);
+            border-bottom: 1px solid rgba(3, 169, 244, 0.1);
+        }
+        .trust-container {
+            max-width: 1150px;
+            margin: 0 auto;
+        }
+        .trust-intro {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 60px auto;
+            font-size: 18px;
+            color: var(--text-muted);
+        }
+        .trust-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        .trust-item {
+            background: var(--light-bg);
+            padding: 35px 25px;
+            border-radius: 16px;
+            transition: all 0.3s ease;
+            text-align: center;
+            border: 1px solid transparent;
+        }
+        .trust-item:hover {
+            transform: translateY(-5px);
+            background: var(--white);
+            border-color: rgba(3, 169, 244, 0.3);
+            box-shadow: var(--shadow-soft);
+        }
+        .trust-icon {
+            font-size: 40px;
+            margin-bottom: 20px;
+            display: inline-block;
+            color: var(--accent-blue);
+        }
+        .trust-item h3 {
+            color: var(--primary-blue);
+            font-size: 20px;
+            margin-top: 0;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        .trust-item p {
+            color: var(--text-muted);
+            font-size: 15px;
+            margin: 0;
+        }
+
+        /* НАШИ РАБОТЫ */
+        .portfolio-section {
+            background-color: var(--light-bg);
+            padding: 80px 20px;
+        }
+        .portfolio-grid {
+            max-width: 1150px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        .portfolio-item {
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            position: relative;
+            height: 280px;
+            cursor: pointer;
+            background: #e0e0e0;
+        }
+        .portfolio-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .portfolio-overlay {
+            position: absolute;
+            bottom: -100%;
+            left: 0;
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(to top, rgba(13, 71, 161, 0.9), transparent);
+            color: white;
+            transition: bottom 0.4s ease;
+            box-sizing: border-box;
+            display: flex;
+            align-items: flex-end;
+            height: 100px;
+        }
+        .portfolio-item:hover img { transform: scale(1.1); }
+        .portfolio-item:hover .portfolio-overlay { bottom: 0; }
+
+        /* КОНТАКТЫ */
+        .contacts-section {
+            background-color: var(--white);
+            padding: 80px 20px;
+        }
+        .contacts-grid {
+            max-width: 900px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+        .contact-card {
+            background: var(--light-bg);
+            padding: 40px 30px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: var(--shadow-soft);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border: 1px solid rgba(3, 169, 244, 0.1);
+            transition: all 0.3s ease;
+        }
+        .contact-card:hover {
+            box-shadow: var(--shadow-hover);
+            background: var(--white);
+        }
+        .contact-card h3 {
+            color: var(--primary-blue);
+            margin-top: 0;
+            font-size: 24px;
+            margin-bottom: 5px;
+            font-weight: 800;
+        }
+        .contact-card p {
+            color: var(--text-muted);
+            font-size: 15px;
+            margin-bottom: 25px;
+        }
+        .contact-phone {
+            display: block;
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--accent-blue);
+            text-decoration: none;
+            margin-bottom: 10px;
+            transition: color 0.3s;
+        }
+        .contact-phone:hover { color: var(--primary-blue); }
+        .contact-email {
+            display: inline-block;
+            font-size: 16px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 600;
+            margin-bottom: 25px;
+            transition: color 0.3s;
+        }
+        .contact-email:hover { color: var(--accent-blue); }
+
+        /* Кнопки мессенджеров */
+        .messenger-links {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            width: 100%;
+            margin-top: auto;
+        }
+        .messenger-btn {
+            flex: 1;
+            padding: 12px 5px;
+            background-color: var(--white);
+            color: var(--primary-blue);
+            border: 2px solid var(--accent-blue);
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+        .messenger-btn:hover {
+            background-color: var(--accent-blue);
+            color: var(--white);
+        }
+
+        /* Преимущества (Финальный призыв) */
+        .advantages {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, #0a3681 100%);
+            color: var(--white);
+            padding: 80px 20px;
+        }
+        .advantages-grid {
+            max-width: 1150px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 40px;
+            text-align: center;
+        }
+        .advantage-item h3 { 
+            color: var(--accent-blue); 
+            font-size: 22px; 
+            margin-bottom: 15px; 
+            font-weight: 700;
+        }
+        .advantage-item p { font-size: 15px; opacity: 0.85; margin: 0; }
+
+        /* Подвал */
+        footer {
+            background-color: #111a22;
+            color: #8fa0b5;
+            text-align: center;
+            padding: 50px 20px;
+            font-size: 15px;
+        }
+        footer strong { color: var(--white); }
+
+        /* МОДАЛЬНОЕ ОКНО */
+        .modal {
+            display: flex;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(13, 71, 161, 0.85);
+            backdrop-filter: blur(5px);
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        .modal.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        .modal-content {
+            background: var(--white);
+            padding: 45px 35px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 450px;
+            width: 90%;
+            position: relative;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.4);
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+        .modal.show .modal-content {
+            transform: scale(1);
+        }
+        .modal-content h3 {
+            color: var(--primary-blue);
+            font-size: 26px;
+            margin-top: 0;
+            margin-bottom: 5px;
+            font-weight: 800;
+        }
+        .modal-content > p {
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+        
+        /* Блок контакта в модалке */
+        .modal-contact-block {
+            background: var(--light-bg);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            border: 1px solid rgba(3, 169, 244, 0.2);
+        }
+        .modal-contact-name {
+            font-weight: 700;
+            color: var(--primary-blue);
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+        .modal-phone-link {
+            display: block;
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--accent-blue);
+            text-decoration: none;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+            transition: color 0.2s;
+        }
+        .modal-phone-link:hover { color: var(--primary-blue); }
+        
+        /* Кнопка копирования */
+        .copy-btn {
+            background-color: var(--white);
+            color: var(--primary-blue);
+            border: 2px solid var(--accent-blue);
+            padding: 10px 20px;
+            font-size: 15px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+        .copy-btn:hover {
+            background-color: var(--accent-blue);
+            color: var(--white);
+        }
+        
+        .modal-close-btn {
+            background: rgba(0,0,0,0.05);
+            border: none;
+            color: var(--text-muted);
+            font-size: 24px;
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            cursor: pointer;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+        .modal-close-btn:hover {
+            background: var(--accent-blue);
+            color: var(--white);
+        }
+        .close-link {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            margin-top: 20px;
+            cursor: pointer;
+            text-decoration: underline;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+        .close-link:hover { color: var(--primary-blue); }
+        
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 32px; }
+            .header-inner { flex-direction: column; gap: 15px; text-align: center; }
+            .logo { justify-content: center; }
+            .phone { font-size: 20px; }
+            .installation-banner { padding: 25px 20px; margin: -40px 15px 0; }
+            .installation-banner h2 { font-size: 22px; }
+            .section-title { font-size: 28px; }
+            .modal-content { padding: 35px 20px; }
+            .modal-phone-link { font-size: 22px; }
+            .hero-bg-snowflake { width: 400px; height: 400px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Шапка сайта -->
+    <header>
+        <div class="header-inner">
+            <a href="#" class="logo">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="2" x2="12" y2="22"></line>
+                    <line x1="2" y1="12" x2="22" y2="12"></line>
+                    <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line>
+                    <line x1="4.93" y1="19.07" x2="19.07" y2="4.93"></line>
+                    <line x1="12" y1="2" x2="9" y2="5"></line>
+                    <line x1="12" y1="2" x2="15" y2="5"></line>
+                    <line x1="12" y1="22" x2="9" y2="19"></line>
+                    <line x1="12" y1="22" x2="15" y2="19"></line>
+                    <line x1="2" y1="12" x2="5" y2="9"></line>
+                    <line x1="2" y1="12" x2="5" y2="15"></line>
+                    <line x1="22" y1="12" x2="19" y2="9"></line>
+                    <line x1="22" y1="12" x2="19" y2="15"></line>
+                </svg>
+                Холод-<span>Сервис</span>
+            </a>
+            <a href="tel:+79026240123" class="phone">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                +7 902 624 0123
+            </a>
+        </div>
+    </header>
+
+    <!-- Главный баннер -->
+    <section class="hero">
+        <!-- Фоновая снежинка -->
+        <svg class="hero-bg-snowflake" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="2" x2="12" y2="22"></line>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line>
+            <line x1="4.93" y1="19.07" x2="19.07" y2="4.93"></line>
+            <path d="M12 2 L9 5 M12 2 L15 5 M12 22 L9 19 M12 22 L15 19 M2 12 L5 9 M2 12 L5 15 M22 12 L19 9 M22 12 L19 15"></path>
+        </svg>
+
+        <div class="hero-content">
+            <h1>Ремонт, обслуживание и установка холодильного оборудования</h1>
+            <p>Защитим ваш бизнес от простоев, а продукты — от порчи. Профессиональное сервисное обслуживание в Ишиме и Тюменской области. Работаем официально и с гарантией.</p>
+            <button onclick="showPhoneModal()" class="btn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                Вызвать мастера
+            </button>
+        </div>
+    </section>
+
+    <!-- БАННЕР УСТАНОВКИ -->
+    <div class="installation-banner">
+        <h2>Установка <span>кондиционеров</span> под ключ</h2>
+        <p>Быстрый монтаж сплит-систем любой сложности. Гарантия на установку и оборудование!</p>
+    </div>
+
+    <!-- Услуги -->
+    <div class="container">
+        <h2 class="section-title">Что мы делаем</h2>
+        
+        <div class="services-grid">
+            <div class="card">
+                <h3>Холодильное оборудование</h3>
+                <ul>
+                    <li>Ремонт ларей и морозильных шкафов</li>
+                    <li>Обслуживание камер шоковой заморозки</li>
+                    <li>Заправка фреоном и поиск утечек</li>
+                    <li>Замена контроллеров и программирование</li>
+                    <li>Подключение удалённого мониторинга</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Кондиционеры и чиллеры</h3>
+                <ul>
+                    <li class="highlight-li">Установка кондиционеров любой сложности</li>
+                    <li>Ремонт кондиционеров и чиллеров</li>
+                    <li>Чистка систем: удаление грибка</li>
+                    <li>Ионизация (сплит-системы и авто)</li>
+                    <li>Подготовка к летнему периоду</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Сервис для бизнеса</h3>
+                <ul>
+                    <li>Договоры на долгосрочное обслуживание</li>
+                    <li>Модернизация оборудования</li>
+                    <li>Замена блоков питания и замков</li>
+                    <li>Выезд в районы области</li>
+                    <li>Полный пакет документов для отчетности</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- БЛОК: ПОЧЕМУ НАМ ДОВЕРЯЮТ -->
+    <section class="trust-section">
+        <div class="trust-container">
+            <h2 class="section-title">Почему нам доверяют</h2>
+            <p class="trust-intro">Холодильное оборудование и кондиционеры — это сложная техника. Ошибка неквалифицированного мастера может стоить бизнесу тысяч рублей испорченного товара, а в быту — дорогостоящего ремонта. Мы знаем цену своей репутации.</p>
+            
+            <div class="trust-grid">
+                <div class="trust-item">
+                    <span class="trust-icon">🛡️</span>
+                    <h3>Договор и гарантия</h3>
+                    <p>Работаем официально (НПД). Предоставляем полный пакет закрывающих документов (акты, чеки). Даем гарантию на все работы и запчасти.</p>
+                </div>
+
+                <div class="trust-item">
+                    <span class="trust-icon">🛠️</span>
+                    <h3>Проф. подход</h3>
+                    <p>Используем специализированное оборудование для диагностики. Не применяем «гаражные» методы. Работаем строго по технологии.</p>
+                </div>
+
+                <div class="trust-item">
+                    <span class="trust-icon">🗣️</span>
+                    <h3>Без посредников</h3>
+                    <p>Вы общаетесь напрямую с мастерами. Никаких диспетчеров и навязанных услуг. Только честная диагностика и реальный ремонт.</p>
+                </div>
+
+                <div class="trust-item">
+                    <span class="trust-icon">⏱️</span>
+                    <h3>Скорость</h3>
+                    <p>Понимаем, что для магазина простой холодильника — это убытки. Наши специалисты находятся на месте и приезжают в кратчайшие сроки.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- НАШИ РАБОТЫ -->
+    <section class="portfolio-section">
+        <h2 class="section-title">Наши работы</h2>
+        <div class="portfolio-grid">
+            <div class="portfolio-item">
+                <img src="img/rabota1.jpg" alt="Ремонт холодильной камеры">
+                <div class="portfolio-overlay">Ремонт холодильной камеры</div>
+            </div>
+            <div class="portfolio-item">
+                <img src="img/rabota2.jpg" alt="Обслуживание кондиционера">
+                <div class="portfolio-overlay">Обслуживание кондиционера</div>
+            </div>
+            <div class="portfolio-item">
+                <img src="img/rabota3.jpg" alt="Заправка фреоном">
+                <div class="portfolio-overlay">Заправка фреоном</div>
+            </div>
+            <div class="portfolio-item">
+                <img src="img/rabota4.jpg" alt="Установка кондиционера">
+                <div class="portfolio-overlay">Установка кондиционера</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- КОНТАКТЫ -->
+    <section class="contacts-section">
+        <h2 class="section-title">Наши контакты</h2>
+        <div class="contacts-grid">
+            
+            <!-- Карточка Виталия -->
+            <div class="contact-card">
+                <h3>Виталий Андреевич</h3>
+                <p>Мастер по ремонту и обслуживанию</p>
+                <a href="tel:+79026240123" class="contact-phone">+7 902 624 0123</a>
+                <a href="mailto:lis.92@bk.ru" class="contact-email">lis.92@bk.ru</a>
+                <div class="messenger-links">
+                    <a href="https://t.me/+79026240123" target="_blank" class="messenger-btn">Telegram</a>
+                    <a href="https://max.ru/+79026240123" target="_blank" class="messenger-btn">MAX</a>
+                </div>
+            </div>
+
+            <!-- Карточка Ивана -->
+            <div class="contact-card">
+                <h3>Иван Анатольевич</h3>
+                <p>Мастер по ремонту и обслуживанию</p>
+                <a href="tel:+79504922550" class="contact-phone">+7 950 492 25 50</a>
+                <div style="height: 24px; margin-bottom: 20px;"></div> 
+                <div class="messenger-links">
+                    <a href="https://t.me/+79504922550" target="_blank" class="messenger-btn">Telegram</a>
+                    <a href="https://max.ru/+79504922550" target="_blank" class="messenger-btn">MAX</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Преимущества (Финальный призыв) -->
+    <section class="advantages">
+        <div class="advantages-grid">
+            <div class="advantage-item">
+                <h3>Свои специалисты</h3>
+                <p>Не ждем мастеров из других городов. Приедем в день обращения.</p>
+            </div>
+            <div class="advantage-item">
+                <h3>Прозрачные цены</h3>
+                <p>Диагностика при ремонте бесплатно. Фиксируем смету заранее.</p>
+            </div>
+            <div class="advantage-item">
+                <h3>Работа по договору</h3>
+                <p>Официально. Предоставляем акты и чеки.</p>
+            </div>
+            <div class="advantage-item">
+                <h3>Выезд в районы</h3>
+                <p>Работаем в Ишиме и близлежащих населенных пунктах.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Подвал -->
+    <footer>
+        <p><strong>Афонин Виталий Андреевич</strong> (плательщик НПД)</p>
+        <p>Телефон: +7 902 624 0123 | Email: lis.92@bk.ru | г. Ишим</p>
+        <p style="margin-top: 20px; opacity: 0.6;">&copy; 2026 Ремонт, обслуживание и установка холодильного оборудования. Все права защищены.</p>
+    </footer>
+
+    <!-- МОДАЛЬНОЕ ОКНО С ТЕЛЕФОНАМИ -->
+    <div id="phoneModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close-btn" onclick="closePhoneModal()">&times;</button>
+            <h3>Наши мастера</h3>
+            <p>Выберите специалиста для связи</p>
+
+            <!-- Виталий -->
+            <div class="modal-contact-block">
+                <div class="modal-contact-name">Виталий Андреевич</div>
+                <a href="tel:+79026240123" class="modal-phone-link">+7 902 624 0123</a>
+                <button class="copy-btn" onclick="copyToClipboard('+79026240123', this)">Скопировать номер</button>
+            </div>
+
+            <!-- Иван -->
+            <div class="modal-contact-block">
+                <div class="modal-contact-name">Иван Анатольевич</div>
+                <a href="tel:+79504922550" class="modal-phone-link">+7 950 492 25 50</a>
+                <button class="copy-btn" onclick="copyToClipboard('+79504922550', this)">Скопировать номер</button>
+            </div>
+
+            <button onclick="closePhoneModal()" class="close-link">Закрыть окно</button>
+        </div>
+    </div>
+
+    <script>
+        // Открытие модального окна
+        function showPhoneModal() {
+            document.getElementById('phoneModal').classList.add('show');
+        }
+
+        // Закрытие модального окна
+        function closePhoneModal() {
+            document.getElementById('phoneModal').classList.remove('show');
+        }
+
+        // Функция визуального подтверждения копирования
+        function showCopySuccess(btnElement) {
+            var originalText = btnElement.innerText;
+            btnElement.innerText = 'Скопировано!';
+            btnElement.style.backgroundColor = '#4CAF50'; // Зеленый
+            btnElement.style.borderColor = '#4CAF50';
+            btnElement.style.color = 'white';
+
+            setTimeout(function() {
+                btnElement.innerText = originalText;
+                btnElement.style.backgroundColor = '';
+                btnElement.style.borderColor = '';
+                btnElement.style.color = '';
+            }, 2000);
+        }
+
+        // Универсальная функция копирования
+        function copyToClipboard(text, btnElement) {
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text).then(function() {
+                    showCopySuccess(btnElement);
+                }).catch(function() {
+                    fallbackCopyTextToClipboard(text, btnElement);
+                });
+            } else {
+                fallbackCopyTextToClipboard(text, btnElement);
+            }
+        }
+
+        // Резервный метод копирования (работает даже при локальном открытии)
+        function fallbackCopyTextToClipboard(text, btnElement) {
+            var textArea = document.createElement("textarea");
+            textArea.value = text;
+            textArea.style.top = "0";
+            textArea.style.left = "0";
+            textArea.style.position = "fixed";
+            textArea.style.opacity = "0";
+
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+
+            try {
+                var successful = document.execCommand('copy');
+                if (successful) {
+                    showCopySuccess(btnElement);
+                } else {
+                    alert('Не удалось скопировать. Выделите номер вручную.');
+                }
+            } catch (err) {
+                alert('Не удалось скопировать. Выделите номер вручную.');
+            }
+
+            document.body.removeChild(textArea);
+        }
+
+        // Закрытие по клику вне окна
+        window.onclick = function(event) {
+            var modal = document.getElementById('phoneModal');
+            if (event.target == modal) {
+                closePhoneModal();
+            }
+        }
+    </script>
+
+</body>
+</html>
